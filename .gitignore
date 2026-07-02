@@ -1,0 +1,20 @@
+/archive
+
+# --- Python Bytecode & Cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Environment & Tools ---
+# If using a virtual environment
+venv/
+.venv/
+env/
+
+# IDE specific files
+.vscode/
+.idea/
+
+# --- System Files ---
+.DS_Store
+Thumbs.db
