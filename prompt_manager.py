@@ -149,11 +149,21 @@ def search_prompt(prompts):
 		else:
 			print(f"\n총 {count}개의 프롬프트를 찾았습니다.\n")
 
-def show_details(prompts):
-    print("")
+def show_details(prompts): # do this after implementing show_list() function.
+    print("\n=== 🔍 프롬프트 상세 보기 🔍 ===")
 
-def manage_favorites(prompts):
-    print("")
+def manage_favorites(prompts): # do this after implementing show_list() function.
+    print("\n=== 🌟 즐겨찾기 관리 🌟 ===")
 
 def show_favorites(prompts):
-    print("")
+	print("\n=== ⭐️ 즐겨찾기 목록 ⭐️ ===")
+	count = 0
+	for p in prompts:
+		if p["favorite"]:
+			count += 1
+			print(f"{count}. [{p['category']}] {p['title']} ⭐️")
+	if count == 0:
+		print("⚠️  즐겨찾기 프롬프트가 없습니다.")
+	else:
+		print(f"\n총 {count}개의 즐겨찾기")
+	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")

@@ -23,6 +23,12 @@
             "content": "아무런 내용 1",
             "category": "텍스트 생성",
             "favorite": false
+        },
+        {
+            "title": "다른 제목 2",
+            "content": "다른 내용 2",
+            "category": "자동화",
+            "favorite": false
         }
     ]
 }
