@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from default_prompts import DEFAULT_PROMPTS
 from prompt_manager import *
 
@@ -39,7 +40,7 @@ def run_program(prompts):
         show_menu()
         choice = input("선택: ").strip()
         if choice == "1":
-            add_prompt(prompts)
+            add_prompt(prompts, file_path)
         elif choice == "2":
             show_list(prompts)
         elif choice == "3":
@@ -53,19 +54,20 @@ def run_program(prompts):
         elif choice == "7":
             show_favorites(prompts)
         elif choice == "0":
-            print("\n프로그램을 종료합니다.")
+            print("\n프로그램을 종료합니다...")
             break
         else:
-            print("\n⚠️ 잘못된 입력입니다. 0-7 사이의 숫자를 입력하세요.")
+            print("\n⚠️  잘못된 입력입니다. 0-7 사이의 숫자를 입력하세요.")
+            time.sleep(2)  # 2초 대기
 
 def main():
     prompts = load_prompts()
     try:
         run_program(prompts)
     except (KeyboardInterrupt, EOFError): # Ctrl+C 또는 Ctrl+D 입력 시 프로그램 종료
-        print("\n비정상 종료: 프로그램을 종료합니다.")
+        print("\n\n비정상 종료: 프로그램을 종료합니다...")
     finally:
-        save_prompts(prompts, file_path)   
+        save_prompts(prompts, file_path)
 
 if __name__ == "__main__":
     main()

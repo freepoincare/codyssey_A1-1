@@ -1,7 +1,75 @@
 import json
+import time
 
-def add_prompt(prompts):
-    print("")
+def save_prompts(prompts, file_path):
+    try:
+        data_to_save = {"prompts": prompts}
+        with open(file_path, "w", encoding="utf-8") as f:
+            json.dump(data_to_save, f, ensure_ascii=False, indent=4)
+        #print("\n✅ 데이터를 저장합니다...")
+        time.sleep(1)  # 1초 대기
+    except Exception as e:
+        print(f"⚠️ {file_path} 파일에 프롬프트 데이터를 저장하는 중 오류가 발생했습니다.")
+        print(f"Error: {e}")
+
+def add_prompt(prompts, file_path):
+	print("\n=== 📌 프롬프트 추가 📌 ===")
+	print("(취소하려면 입력 전에 'q'를 입력하고 Enter 키를 누르세요)\n")
+	title = content = category = "" # empty
+	cancel_message = "프롬프트 추가가 취소되었습니다. 메뉴로 돌아갑니다..."
+	categories = {
+        "1": "텍스트 생성",
+        "2": "이미지 생성",
+        "3": "영상 생성",
+        "4": "페르소나",
+        "5": "자동화",
+        "6": "기타",
+    }
+	while not title: # if title is empty, ask again
+		title = input("제목: ").strip()
+		if title == 'q':
+			print(cancel_message)
+			time.sleep(2)  # 2초 대기
+			return
+		if not title:
+			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
+	while not content:
+		content = input("내용: ").strip()
+		if content == 'q':
+			print(cancel_message)
+			time.sleep(2)  # 2초 대기
+			return
+		if not content:
+			print("\n❗내용은 비어 있을 수 없습니다. 내용을 입력하세요.")
+	show_menu = True
+	while not category:
+		if show_menu == True:	
+			print("\n카테고리 선택 (1-6 사이의 숫자 또는 카테고리명 입력):")
+			print("-------------------------------")
+			print("1) 텍스트 생성")
+			print("2) 이미지 생성")
+			print("3) 영상 생성")
+			print("4) 페르소나")
+			print("5) 자동화")
+			print("6) 기타")
+			print("-------------------------------")
+		choice = input("선택: ").strip()
+		if choice == 'q':
+			print(cancel_message)
+			time.sleep(2)  # 2초 대기
+			return
+		elif choice in categories:
+			category = categories[choice]
+		elif choice in categories.values():
+			category = choice
+		else:
+			print("\n❗올바른 카테고리를 입력하세요.")
+			show_menu = False
+	new_prompt = {"title": title, "content": content, "category": category, "favorite": False}
+	prompts.append(new_prompt)
+	save_prompts(prompts, file_path)
+	print("✅ 프롬프트가 추가되었습니다! 메뉴로 돌아갑니다...")
+	time.sleep(2)  # 2초 대기
 
 def show_list(prompts): # use branch for this feature
     print("")
@@ -20,14 +88,3 @@ def manage_favorites(prompts):
 
 def show_favorites(prompts):
     print("")
-
-def save_prompts(prompts, file_path):
-    try:
-        data_to_save = {"prompts": prompts}
-        with open(file_path, "w", encoding="utf-8") as f:
-            json.dump(data_to_save, f, ensure_ascii=False, indent=4)
-        
-        print(f"✅ {file_path} 파일에 프롬프트 데이터를 저장합니다...")
-    except Exception as e:
-        print(f"⚠️ {file_path} 파일에 프롬프트 데이터를 저장하는 중 오류가 발생했습니다.")
-        print(f"Error: {e}")
