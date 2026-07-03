@@ -16,7 +16,7 @@ def add_prompt(prompts, file_path):
 	print("\n=== 📌 프롬프트 추가 📌 ===")
 	print("(취소하려면 입력 전에 'q'를 입력하고 Enter 키를 누르세요)\n")
 	title = content = category = "" # empty
-	cancel_message = "프롬프트 추가가 취소되었습니다. 메뉴로 돌아갑니다..."
+	cancel_message = "프롬프트 추가가 취소되었습니다. 메인 메뉴로 돌아갑니다..."
 	categories = {
         "1": "텍스트 생성",
         "2": "이미지 생성",
@@ -29,7 +29,7 @@ def add_prompt(prompts, file_path):
 		title = input("제목: ").strip()
 		if title == 'q':
 			print(cancel_message)
-			time.sleep(2)  # 2초 대기
+			time.sleep(1)  # 1초 대기
 			return
 		if not title:
 			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
@@ -37,13 +37,13 @@ def add_prompt(prompts, file_path):
 		content = input("내용: ").strip()
 		if content == 'q':
 			print(cancel_message)
-			time.sleep(2)  # 2초 대기
+			time.sleep(1)  # 1초 대기
 			return
 		if not content:
 			print("\n❗내용은 비어 있을 수 없습니다. 내용을 입력하세요.")
-	show_menu = True
+	show_category_menu = True
 	while not category:
-		if show_menu == True:	
+		if show_category_menu == True:	
 			print("\n카테고리 선택 (1-6 사이의 숫자 또는 카테고리명 입력):")
 			print("-------------------------------")
 			print("1) 텍스트 생성")
@@ -56,7 +56,7 @@ def add_prompt(prompts, file_path):
 		choice = input("선택: ").strip()
 		if choice == 'q':
 			print(cancel_message)
-			time.sleep(2)  # 2초 대기
+			time.sleep(1)  # 1초 대기
 			return
 		elif choice in categories:
 			category = categories[choice]
@@ -64,18 +64,66 @@ def add_prompt(prompts, file_path):
 			category = choice
 		else:
 			print("\n❗올바른 카테고리를 입력하세요.")
-			show_menu = False
+			show_category_menu = False
 	new_prompt = {"title": title, "content": content, "category": category, "favorite": False}
 	prompts.append(new_prompt)
 	save_prompts(prompts, file_path)
-	print("✅ 프롬프트가 추가되었습니다! 메뉴로 돌아갑니다...")
-	time.sleep(2)  # 2초 대기
+	print("✅ 프롬프트가 추가되었습니다! 메인 메뉴로 돌아갑니다...")
+	time.sleep(1)  # 1초 대기
 
 def show_list(prompts): # use branch for this feature
     print("")
 
 def show_by_category(prompts):
-    print("")
+	if not prompts: # not needed, but just to ensure
+		print("\n저장된 프롬프트가 없습니다.")
+		return
+	choice = ""
+	categories = {
+		"1": "텍스트 생성",
+        "2": "이미지 생성",
+        "3": "영상 생성",
+		"4": "페르소나",
+        "5": "자동화",
+        "6": "기타",
+    }
+	show_category_menu = True
+	while choice != 'q':
+		if show_category_menu == True:
+			print("\n==== 🏷️  카테고리별 조회 🏷️  ====")
+			print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
+			print("1-6 사이의 숫자를 입력해 주세요.")
+			print("-------------------------------")
+			print("1) 텍스트 생성")
+			print("2) 이미지 생성")
+			print("3) 영상 생성")
+			print("4) 페르소나")
+			print("5) 자동화")
+			print("6) 기타")
+			print("-------------------------------")
+		choice = input("선택: ").strip()
+		show_category_menu = True
+		if choice == 'q':
+			print("메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif choice in categories:
+			choice = categories[choice]
+		else:
+			print("\n❗올바른 카테고리를 입력하세요. (1-6 사이 숫자)")
+			show_category_menu = False
+			continue
+		print(f"\n[{choice}] 카테고리 프롬프트:")
+		count = 0
+		for p in prompts:
+			if p["category"] == choice:
+				print(f"{count + 1}. {p['title']}")
+				count += 1
+		if count == 0:
+			print("⚠️  해당 카테고리에 프롬프트가 없습니다.")
+		else:
+			print(f"\n총 {count}개의 프롬프트")
+		input("\nEnter 키를 누르면 카테고리 메뉴로 돌아갑니다...")
 
 def search_prompt(prompts):
     print("")

@@ -24,7 +24,8 @@ def load_prompts():
             return DEFAULT_PROMPTS
 
 def show_menu():
-    print("\n=== ⌨️  프롬프트 관리 프로그램 🗂️  ===")
+    print("\n" + "💎" * 18)
+    print("====== 프롬프트 관리 프로그램 ======")
     print("1. 프롬프트 추가")
     print("2. 프롬프트 목록")
     print("3. 카테고리별 조회")
@@ -33,7 +34,7 @@ def show_menu():
     print("6. 즐겨찾기 관리")
     print("7. 즐겨찾기 목록")
     print("0. 종료")
-    print("=" * 36)
+    print("💎" * 18)
 
 def run_program(prompts):
     while True:
@@ -58,7 +59,7 @@ def run_program(prompts):
             break
         else:
             print("\n⚠️  잘못된 입력입니다. 0-7 사이의 숫자를 입력하세요.")
-            time.sleep(2)  # 2초 대기
+            time.sleep(1)  # 1초 대기
 
 def main():
     prompts = load_prompts()
