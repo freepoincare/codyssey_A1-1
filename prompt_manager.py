@@ -117,8 +117,8 @@ def show_by_category(prompts):
 		count = 0
 		for p in prompts:
 			if p["category"] == choice:
-				print(f"{count + 1}. {p['title']}")
 				count += 1
+				print(f"{count}. {p['title']}")
 		if count == 0:
 			print("⚠️  해당 카테고리에 프롬프트가 없습니다.")
 		else:
@@ -126,7 +126,28 @@ def show_by_category(prompts):
 		input("\nEnter 키를 누르면 카테고리 메뉴로 돌아갑니다...")
 
 def search_prompt(prompts):
-    print("")
+	print("\n=== 💻 프롬프트 검색 💻 ===")
+	print("(검색어는 제목 또는 내용에서 검색됩니다)")
+	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
+	while True:
+		keyword = input("검색어: ").strip().lower() # case-insensitive search
+		if keyword == 'q':
+			print("메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif not keyword:
+			print("\n❗검색어는 비어 있을 수 없습니다. 검색어를 입력하세요.")
+			continue
+		print("\n검색 결과:")
+		count = 0
+		for p in prompts:
+			if keyword in p["title"].lower() or keyword in p["content"].lower(): # case-insensitive search
+				count += 1
+				print(f"{count}. [{p['category']}] {p['title']}")
+		if count == 0:
+			print("⚠️  검색 결과가 없습니다.\n")
+		else:
+			print(f"\n총 {count}개의 프롬프트를 찾았습니다.\n")
 
 def show_details(prompts):
     print("")
