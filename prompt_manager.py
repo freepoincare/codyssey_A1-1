@@ -14,9 +14,9 @@ def save_prompts(prompts, file_path):
 
 def add_prompt(prompts, file_path):
 	print("\n=== 📌 프롬프트 추가 📌 ===")
-	print("(취소하려면 입력 전에 'q'를 입력하고 Enter 키를 누르세요)\n")
+	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	title = content = category = "" # empty
-	cancel_message = "프롬프트 추가가 취소되었습니다. 메인 메뉴로 돌아갑니다..."
+	cancel_message = "메인 메뉴로 돌아갑니다..."
 	categories = {
         "1": "텍스트 생성",
         "2": "이미지 생성",
@@ -160,8 +160,42 @@ def search_prompt(prompts):
 		else:
 			print(f"\n총 {count}개의 프롬프트를 찾았습니다.\n")
 
-def show_details(prompts): # do this after implementing show_list() function.
-    print("\n=== 🔍 프롬프트 상세 보기 🔍 ===")
+def show_details(prompts):
+	print("\n=== 🔍 프롬프트 상세 보기 🔍 ===")
+	if not prompts:
+		print("⚠️  프롬프트가 없습니다.")
+		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		return
+	print("*"*32)
+	for i, p in enumerate(prompts, 1):
+		if p['favorite']:
+			print(f"{i}. [{p['category']}] {p['title']} ⭐️")
+		else:
+			print(f"{i}. [{p['category']}] {p['title']}")
+	print("*"*32)
+	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
+	count = len(prompts)
+	print(f"(1-{count} 사이의 숫자 입력)")
+	while True:
+		choice = input("번호 입력: ").strip().lower()
+		if choice == 'q':
+			print("메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			break
+		if not choice.isdigit() or int(choice) < 1 or int(choice) > count:
+			print(f"\n⚠️  잘못된 입력입니다. 1-{count}사이의 숫자를 입력하세요")
+			continue
+		choice = int(choice)
+		print("\n"+"-"*50)
+		print(f"제목: {prompts[choice-1]['title']}")
+		print(f"카테고리: {prompts[choice-1]['category']}")
+		favorite = "⭐️" if prompts[choice-1]["favorite"] else ""
+		print(f"즐겨찾기: {favorite}")
+		print("-"*50)
+		print(f"내용: {prompts[choice-1]['content']}")
+		print("-"*50)
+		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		return
 
 def manage_favorites(prompts): # do this after implementing show_list() function.
     print("\n=== 🌟 즐겨찾기 관리 🌟 ===")
