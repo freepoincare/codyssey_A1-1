@@ -71,8 +71,19 @@ def add_prompt(prompts, file_path):
 	print("✅ 프롬프트가 추가되었습니다! 메인 메뉴로 돌아갑니다...")
 	time.sleep(1)  # 1초 대기
 
-def show_list(prompts): # use branch for this feature
-    print("")
+# use branch for this feature
+def show_list(prompts):
+	print("\n=== 📋 프롬프트 목록 📋 ===")
+	if not prompts:
+		print("⚠️  프롬프트가 없습니다.")
+	else:
+		for i, p in enumerate(prompts, 1):
+			if p['favorite']:
+				print(f"{i}. [{p['category']}] {p['title']} ⭐️")
+			else:
+				print(f"{i}. [{p['category']}] {p['title']}")
+		print(f"\n총 {len(prompts)}개의 프롬프트")
+	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
 
 def show_by_category(prompts):
 	if not prompts: # not needed, but just to ensure
