@@ -23,7 +23,7 @@ def load_prompts():
             save_prompts(DEFAULT_PROMPTS, file_path)
             return DEFAULT_PROMPTS
 
-def show_menu():
+def show_main_menu():
     print("\n" + "💎" * 18)
     print("====== 프롬프트 관리 프로그램 ======")
     print("1. 프롬프트 추가")
@@ -38,7 +38,7 @@ def show_menu():
 
 def run_program(prompts):
     while True:
-        show_menu()
+        show_main_menu()
         choice = input("선택: ").strip()
         if choice == "1":
             add_prompt(prompts, file_path)
@@ -51,7 +51,7 @@ def run_program(prompts):
         elif choice == "5":
             show_details(prompts)
         elif choice == "6":
-            manage_favorites(prompts)
+            manage_favorites(prompts, file_path)
         elif choice == "7":
             show_favorites(prompts)
         elif choice == "0":

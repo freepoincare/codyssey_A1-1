@@ -1,5 +1,6 @@
 import json
 import time
+from utils import print_prompt_list, print_category_menu
 
 def save_prompts(prompts, file_path):
     try:
@@ -45,14 +46,7 @@ def add_prompt(prompts, file_path):
 	while not category:
 		if show_category_menu == True:	
 			print("\n카테고리 선택 (1-6 사이의 숫자 또는 카테고리명 입력):")
-			print("-------------------------------")
-			print("1) 텍스트 생성")
-			print("2) 이미지 생성")
-			print("3) 영상 생성")
-			print("4) 페르소나")
-			print("5) 자동화")
-			print("6) 기타")
-			print("-------------------------------")
+			print_category_menu()
 		choice = input("선택: ").strip()
 		if choice == 'q':
 			print(cancel_message)
@@ -77,11 +71,7 @@ def show_list(prompts):
 	if not prompts:
 		print("⚠️  프롬프트가 없습니다.")
 	else:
-		for i, p in enumerate(prompts, 1):
-			if p['favorite']:
-				print(f"{i}. [{p['category']}] {p['title']} ⭐️")
-			else:
-				print(f"{i}. [{p['category']}] {p['title']}")
+		print_prompt_list(prompts)
 		print(f"\n총 {len(prompts)}개의 프롬프트")
 	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
 
@@ -104,14 +94,7 @@ def show_by_category(prompts):
 			print("\n==== 🏷️  카테고리별 조회 🏷️  ====")
 			print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 			print("1-6 사이의 숫자를 입력해 주세요.")
-			print("-------------------------------")
-			print("1) 텍스트 생성")
-			print("2) 이미지 생성")
-			print("3) 영상 생성")
-			print("4) 페르소나")
-			print("5) 자동화")
-			print("6) 기타")
-			print("-------------------------------")
+			print_category_menu()
 		choice = input("선택: ").strip()
 		show_category_menu = True
 		if choice == 'q':
@@ -167,11 +150,7 @@ def show_details(prompts):
 		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
 		return
 	print("*"*32)
-	for i, p in enumerate(prompts, 1):
-		if p['favorite']:
-			print(f"{i}. [{p['category']}] {p['title']} ⭐️")
-		else:
-			print(f"{i}. [{p['category']}] {p['title']}")
+	print_prompt_list(prompts)
 	print("*"*32)
 	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	count = len(prompts)
@@ -179,11 +158,11 @@ def show_details(prompts):
 	while True:
 		choice = input("번호 입력: ").strip().lower()
 		if choice == 'q':
-			print("메인 메뉴로 돌아갑니다...")
+			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
 			break
 		if not choice.isdigit() or int(choice) < 1 or int(choice) > count:
-			print(f"\n⚠️  잘못된 입력입니다. 1-{count}사이의 숫자를 입력하세요")
+			print(f"\n⚠️  잘못된 입력입니다. 1-{count} 사이의 숫자를 입력하세요")
 			continue
 		choice = int(choice)
 		print("\n"+"-"*50)
@@ -197,8 +176,57 @@ def show_details(prompts):
 		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
 		return
 
-def manage_favorites(prompts): # do this after implementing show_list() function.
-    print("\n=== 🌟 즐겨찾기 관리 🌟 ===")
+def manage_favorites(prompts, file_path):
+	print("\n=== 🌟 즐겨찾기 관리 🌟 ===")
+	if not prompts:
+		print("⚠️  프롬프트가 없습니다.")
+		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		return
+	print("*"*27)
+	print_prompt_list(prompts)
+	print("*"*27)
+	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
+	while True:
+		action = input("작업 선택 (a: ☆ 추가, r: ☆ 해제, q: 메인 메뉴): ")
+		if action == 'q':
+			print("\n메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif action in ('a', 'r'):
+			break
+		else:
+			print("⚠️  잘못된 입력입니다. a, r, q 중 하나를 입력하세요.")
+	changed = False
+	count = len(prompts)
+	while True:
+		choice = input(f"프롬프트 번호 입력 (1-{count} 사이 숫자): ").strip().lower()
+		if choice == 'q':
+			print("\n메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		if not choice.isdigit() or int(choice) < 1 or int(choice) > count:
+			print(f"\n⚠️  잘못된 입력입니다. 1-{count} 사이의 숫자를 입력하세요")
+			continue
+		choice = int(choice)
+		prompt = prompts[choice - 1]
+		if action == 'a':
+			if prompt["favorite"]:
+				print(f"'{prompt['title']}' 프롬프트는 이미 즐겨찾기에 있습니다!")
+			else:
+				prompt["favorite"] = True
+				print(f"'{prompt['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
+				changed = True
+		else: # action == 'r'
+			if not prompt["favorite"]:
+				print(f"'{prompt['title']}' 프롬프트는 이미 즐겨찾기에 없습니다!")
+			else:
+				prompt["favorite"] = False
+				print(f"'{prompt['title']}' 프롬프트를 즐겨찾기에서 해제했습니다!")
+				changed = True
+		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		break
+	if changed:
+		save_prompts(prompts, file_path)
 
 def show_favorites(prompts):
 	print("\n=== ⭐️ 즐겨찾기 목록 ⭐️ ===")
