@@ -99,7 +99,8 @@ XYZ 2025 Q4 실적 분석 보고서
 (여기에 Transcript 넣기)
 """,
         "category": "텍스트 생성",
-        "favorite": False
+        "favorite": False,
+        "views": 0
     },
     {
         "title": "실적 분석 파트너 페르소나",
@@ -110,7 +111,8 @@ XYZ 2025 Q4 실적 분석 보고서
 당신의 우선순위는 정확성 및 사실 근거(1순위) > 형식 준수(2순위) > 친절함 및 속도(3순위) 입니다.
 """,
         "category": "페르소나",
-        "favorite": False
+        "favorite": False,
+        "views": 0
     },
     {
         "title": "뉴스 요약 프롬프트",
@@ -146,6 +148,7 @@ XYZ 2025 Q4 실적 분석 보고서
 }
 """,
         "category": "자동화",
-        "favorite": False
+        "favorite": False,
+        "views": 0
     }
 ]

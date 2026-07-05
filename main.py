@@ -36,6 +36,7 @@ def show_main_menu():
     print("7. ⭐️ 즐겨찾기 목록")
     print("8. 📤 파일로 내보내기")
     print("9. ✏️  프롬프트 수정/삭제")
+    print("10.🔥 Top 프롬프트 목록")
     print("0. 🛑 종료")
     print("💎" * 18)
 
@@ -52,7 +53,7 @@ def run_program(prompts):
         elif choice == "4":
             search_prompt(prompts)
         elif choice == "5":
-            show_details(prompts)
+            show_details(prompts, file_path)
         elif choice == "6":
             manage_favorites(prompts, file_path)
         elif choice == "7":
@@ -61,11 +62,13 @@ def run_program(prompts):
             export_by_category(prompts)
         elif choice == "9":
             update_prompt(prompts, file_path)
+        elif choice == "10":
+            show_top_prompts(prompts)
         elif choice == "0":
             print("\n프로그램을 종료합니다...")
             break
         else:
-            print("\n⚠️  잘못된 입력입니다. 0-8 사이의 숫자를 입력하세요.")
+            print("\n⚠️  잘못된 입력입니다. 0-10 사이의 숫자를 입력하세요.")
             time.sleep(1)  # 1초 대기
 
 def main():

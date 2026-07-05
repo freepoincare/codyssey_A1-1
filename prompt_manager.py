@@ -60,7 +60,7 @@ def add_prompt(prompts, file_path):
 		else:
 			print("\n❗올바른 카테고리를 입력하세요.")
 			show_category_menu = False
-	new_prompt = {"title": title, "content": content, "category": category, "favorite": False}
+	new_prompt = {"title": title, "content": content, "category": category, "favorite": False, "views": 0}
 	prompts.append(new_prompt)
 	save_prompts(prompts, file_path)
 	print("\n✅ 프롬프트가 추가되었습니다! 메인 메뉴로 돌아갑니다...")
@@ -144,7 +144,7 @@ def search_prompt(prompts):
 		else:
 			print(f"\n총 {count}개의 프롬프트를 찾았습니다.\n")
 
-def show_details(prompts):
+def show_details(prompts, file_path):
 	print("\n=== 🔍 프롬프트 상세 보기 🔍 ===")
 	if not prompts:
 		no_prompt_msg()
@@ -165,14 +165,17 @@ def show_details(prompts):
 			print(f"\n⚠️  잘못된 입력입니다. 1-{count} 사이의 숫자를 입력하세요")
 			continue
 		choice = int(choice)
+		prompt = prompts[choice - 1]
 		print("\n"+"-"*50)
-		print(f"제목: {prompts[choice-1]['title']}")
-		print(f"카테고리: {prompts[choice-1]['category']}")
-		favorite = "⭐️" if prompts[choice-1]["favorite"] else ""
+		print(f"제목: {prompt['title']}")
+		print(f"카테고리: {prompt['category']}")
+		favorite = "⭐️" if prompt["favorite"] else ""
 		print(f"즐겨찾기: {favorite}")
 		print("-"*50)
-		print(f"내용: {prompts[choice-1]['content']}")
+		print(f"내용: {prompt['content']}")
 		print("-"*50)
+		prompt['views'] += 1
+		save_prompts(prompts, file_path)
 		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
 		return
 
@@ -357,3 +360,15 @@ def delete_prompt(prompts, file_path, index):
 			return
 		else:
 			print("\n⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")
+
+def show_top_prompts(prompts):
+	print("\n=== 🔥 Top 프롬프트 목록 🔥 ===")
+	if not prompts:
+		no_prompt_msg()
+		return
+	sorted_prompts = sorted(prompts, key=lambda p: p["views"], reverse=True)
+	for i, sp in enumerate(sorted_prompts, 1):
+		favorite = " ⭐" if sp['favorite'] else ""
+		print(f"{i}. [{sp['category']}] {sp['title']}{favorite} (조회수: {sp['views']})")
+	print(f"\n총 {len(sorted_prompts)}개의 프롬프트")
+	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
