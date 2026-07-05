@@ -14,3 +14,7 @@ def print_category_menu():
     print("5) 자동화")
     print("6) 기타")
     print("-" * 32)
+
+def no_prompt_msg():
+    print("⚠️  프롬프트가 없습니다.")
+    input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")

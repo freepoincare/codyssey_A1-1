@@ -1,6 +1,7 @@
+import os
 import json
 import time
-from utils import print_prompt_list, print_category_menu
+from utils import print_prompt_list, print_category_menu, no_prompt_msg
 
 def save_prompts(prompts, file_path):
     try:
@@ -146,8 +147,7 @@ def search_prompt(prompts):
 def show_details(prompts):
 	print("\n=== 🔍 프롬프트 상세 보기 🔍 ===")
 	if not prompts:
-		print("⚠️  프롬프트가 없습니다.")
-		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		no_prompt_msg()
 		return
 	print("*"*32)
 	print_prompt_list(prompts)
@@ -179,15 +179,14 @@ def show_details(prompts):
 def manage_favorites(prompts, file_path):
 	print("\n=== 🌟 즐겨찾기 관리 🌟 ===")
 	if not prompts:
-		print("⚠️  프롬프트가 없습니다.")
-		input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+		no_prompt_msg()
 		return
 	print("*"*27)
 	print_prompt_list(prompts)
 	print("*"*27)
 	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	while True:
-		action = input("작업 선택 (a: ☆ 추가, r: ☆ 해제, q: 메인 메뉴): ")
+		action = input("작업 선택 (a: ☆ 추가, r: ☆ 해제, q: 메인 메뉴): ").lower()
 		if action == 'q':
 			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
@@ -239,4 +238,39 @@ def show_favorites(prompts):
 		print("⚠️  즐겨찾기 프롬프트가 없습니다.")
 	else:
 		print(f"\n총 {count}개의 즐겨찾기")
+	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+
+def export_by_category(prompts):
+	print("\n=== 📤 파일로 내보내기 📤 ===")
+	if not prompts:
+		no_prompt_msg()
+		return
+	print("(전체 프롬프트를 카테고리별 Markdown 파일로 내보냅니다)")
+	while True:
+		answer = input("파일로 내보내시겠습니까? (Yes/No): ").strip().lower()
+		if answer in ('no', 'n'):
+			print("\n메인 메뉴로 돌아갑니다...")
+			time.sleep(1)
+			return
+		elif answer in ('yes', 'y'):
+			break
+		else:
+			print("⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")
+	os.makedirs("docs", exist_ok=True)
+	categories = {}
+	for prompt in prompts:
+		category = prompt["category"]
+		if category not in categories:
+			categories[category] = []
+		categories[category].append(prompt)
+	for category, prompt_list in categories.items():
+		filename = category.replace(" ", "_")
+		with open(f"docs/{filename}.md", "w", encoding="utf-8") as f:
+			f.write(f"# {category}\n\n")
+			for i, prompt in enumerate(prompt_list, 1):
+				favorite = "⭐" if prompt['favorite'] else ""
+				f.write(f"## {i}. {prompt['title']} {favorite}\n\n")
+				f.write(f"{prompt['content']}\n\n")
+				f.write("---\n\n")
+	print("전체 프롬프트를 docs/ 폴더 내에 .md 파일로 저장했습니다.")
 	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")

@@ -19,4 +19,6 @@ env/
 .DS_Store
 Thumbs.db
 
+# --- temporarily ignored ---
+/docs
 /images
