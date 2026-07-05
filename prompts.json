@@ -19,15 +19,9 @@
             "favorite": false
         },
         {
-            "title": "아무런 제목 1",
-            "content": "아무런 내용 1",
+            "title": "블로그 글 생성",
+            "content": "당신은 10년 블로그 글을 쓴 작가입니다. '그리움'에 대한 주제로 글을 써주세요. 5000자 이내로 써주세요.",
             "category": "텍스트 생성",
-            "favorite": false
-        },
-        {
-            "title": "다른 제목 2",
-            "content": "다른 내용 2",
-            "category": "자동화",
             "favorite": false
         }
     ]

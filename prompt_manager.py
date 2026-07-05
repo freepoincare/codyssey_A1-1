@@ -29,7 +29,7 @@ def add_prompt(prompts, file_path):
     }
 	while not title: # if title is empty, ask again
 		title = input("제목: ").strip()
-		if title == 'q':
+		if title in ('q', 'Q'):
 			print(cancel_message)
 			time.sleep(1)  # 1초 대기
 			return
@@ -37,7 +37,7 @@ def add_prompt(prompts, file_path):
 			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
 	while not content:
 		content = input("내용: ").strip()
-		if content == 'q':
+		if content in ('q', 'Q'):
 			print(cancel_message)
 			time.sleep(1)  # 1초 대기
 			return
@@ -63,7 +63,7 @@ def add_prompt(prompts, file_path):
 	new_prompt = {"title": title, "content": content, "category": category, "favorite": False}
 	prompts.append(new_prompt)
 	save_prompts(prompts, file_path)
-	print("✅ 프롬프트가 추가되었습니다! 메인 메뉴로 돌아갑니다...")
+	print("\n✅ 프롬프트가 추가되었습니다! 메인 메뉴로 돌아갑니다...")
 	time.sleep(1)  # 1초 대기
 
 # use branch for this feature
@@ -194,7 +194,7 @@ def manage_favorites(prompts, file_path):
 		elif action in ('a', 'r'):
 			break
 		else:
-			print("⚠️  잘못된 입력입니다. a, r, q 중 하나를 입력하세요.")
+			print("\n⚠️  잘못된 입력입니다. a, r, q 중 하나를 입력하세요.")
 	changed = False
 	count = len(prompts)
 	while True:
@@ -255,7 +255,7 @@ def export_by_category(prompts):
 		elif answer in ('yes', 'y'):
 			break
 		else:
-			print("⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")
+			print("\n⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")
 	os.makedirs("docs", exist_ok=True)
 	categories = {}
 	for prompt in prompts:
@@ -274,3 +274,86 @@ def export_by_category(prompts):
 				f.write("---\n\n")
 	print("전체 프롬프트를 docs/ 폴더 내에 .md 파일로 저장했습니다.")
 	input("\nEnter 키를 누르면 메인 메뉴로 돌아갑니다...")
+
+def update_prompt(prompts, file_path):
+	print("\n=== ✏️  프롬프트 수정/삭제 ✏️  ===")
+	if not prompts:
+		no_prompt_msg()
+		return
+	print("*"*32)
+	print_prompt_list(prompts)
+	print("*"*32)
+	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
+	while True:
+		action = input("작업 선택 (e: 수정, d: 삭제, q: 메인 메뉴): ").strip().lower()
+		if action == 'q':
+			print("\n메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif action in ('e', 'd'):
+			break
+		else:
+			print("\n⚠️  잘못된 입력입니다. e, d, q 중 하나를 입력하세요.")
+	count = len(prompts)
+	while True:
+		choice = input(f"프롬프트 번호 입력 (1-{count} 사이 숫자): ").strip().lower()
+		if choice == 'q':
+			print("\n메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		if not choice.isdigit() or int(choice) < 1 or int(choice) > count:
+			print(f"\n⚠️  잘못된 입력입니다. 1-{count} 사이의 숫자를 입력하세요")
+			continue
+		choice = int(choice)
+		prompt = prompts[choice - 1]
+		if action == 'e':
+			edit_prompt(prompts, file_path, prompt)
+			break
+		else: # action == 'd'
+			delete_prompt(prompts, file_path, choice - 1)
+			break
+
+def edit_prompt(prompts, file_path, prompt):
+	new_title = new_content = ""
+	print(f"\n현재 제목: {prompt['title']}")
+	while not new_title:
+		new_title = input("새 제목: ").strip()
+		if not new_title:
+			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
+	print("\n현재 내용:")
+	print(prompt['content'])
+	while not new_content:
+		new_content = input("새 내용: ").strip()
+		if not new_content:
+			print("\n❗내용은 비어 있을 수 없습니다. 내용을 입력하세요.")
+	while True:
+		is_really_edit = input("정말 수정하시겠습니까? (Yes/No): ").strip().lower()
+		if is_really_edit in ('yes', 'y'):
+			prompt["title"] = new_title
+			prompt["content"] = new_content
+			save_prompts(prompts, file_path)
+			print("\n✅ 프롬프트가 수정되었습니다! 메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif is_really_edit in ('no', 'n'):
+			print("\n수정을 취소했습니다. 메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		else:
+			print("\n⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")
+
+def delete_prompt(prompts, file_path, index):
+	while True:
+		is_really_delete = input("정말 삭제하시겠습니까? (Yes/No): ").strip().lower()
+		if is_really_delete in ('yes', 'y'):
+			deleted = prompts.pop(index)
+			save_prompts(prompts, file_path)
+			print(f"\n'{deleted['title']}' 프롬프트를 삭제했습니다. 메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		elif is_really_delete in ('no', 'n'):
+			print("\n삭제를 취소했습니다. 메인 메뉴로 돌아갑니다...")
+			time.sleep(1)  # 1초 대기
+			return
+		else:
+			print("\n⚠️  잘못된 입력입니다. Yes/No 중 하나를 입력하세요.")

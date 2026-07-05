@@ -35,6 +35,7 @@ def show_main_menu():
     print("6. 🌟 즐겨찾기 관리")
     print("7. ⭐️ 즐겨찾기 목록")
     print("8. 📤 파일로 내보내기")
+    print("9. ✏️  프롬프트 수정/삭제")
     print("0. 🛑 종료")
     print("💎" * 18)
 
@@ -58,6 +59,8 @@ def run_program(prompts):
             show_favorites(prompts)
         elif choice == "8":
             export_by_category(prompts)
+        elif choice == "9":
+            update_prompt(prompts, file_path)
         elif choice == "0":
             print("\n프로그램을 종료합니다...")
             break
