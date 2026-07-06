@@ -18,7 +18,7 @@ def add_prompt(prompts, file_path):
 	print("\n=== 📌 프롬프트 추가 📌 ===")
 	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	title = content = category = "" # empty
-	cancel_message = "메인 메뉴로 돌아갑니다..."
+	cancel_message = "\n메인 메뉴로 돌아갑니다..."
 	categories = {
         "1": "텍스트 생성",
         "2": "이미지 생성",
@@ -99,7 +99,7 @@ def show_by_category(prompts):
 		choice = input("선택: ").strip()
 		show_category_menu = True
 		if choice == 'q':
-			print("메인 메뉴로 돌아갑니다...")
+			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
 			return
 		elif choice in categories:
@@ -113,7 +113,8 @@ def show_by_category(prompts):
 		for p in prompts:
 			if p["category"] == choice:
 				count += 1
-				print(f"{count}. {p['title']}")
+				favorite = "⭐" if p['favorite'] else ""
+				print(f"{count}. {p['title']} {favorite}")
 		if count == 0:
 			print("⚠️  해당 카테고리에 프롬프트가 없습니다.")
 		else:
@@ -127,7 +128,7 @@ def search_prompt(prompts):
 	while True:
 		keyword = input("검색어: ").strip().lower() # case-insensitive search
 		if keyword == 'q':
-			print("메인 메뉴로 돌아갑니다...")
+			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
 			return
 		elif not keyword:
@@ -138,7 +139,8 @@ def search_prompt(prompts):
 		for p in prompts:
 			if keyword in p["title"].lower() or keyword in p["content"].lower(): # case-insensitive search
 				count += 1
-				print(f"{count}. [{p['category']}] {p['title']}")
+				favorite = "⭐" if p['favorite'] else ""
+				print(f"{count}. [{p['category']}] {p['title']} {favorite}")
 		if count == 0:
 			print("⚠️  검색 결과가 없습니다.\n")
 		else:
