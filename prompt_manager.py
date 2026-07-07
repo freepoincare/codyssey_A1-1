@@ -29,27 +29,47 @@ def add_prompt(prompts, file_path):
     }
 	while not title: # if title is empty, ask again
 		title = input("제목: ").strip()
-		if title in ('q', 'Q'):
+		if title.lower() == 'q':
 			print(cancel_message)
 			time.sleep(1)  # 1초 대기
 			return
 		if not title:
 			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
+			continue
+		if any(p["title"].lower() == title.lower() for p in prompts): # avoid the same title
+			print("\n❗이미 같은 제목의 프롬프트가 있습니다. 다른 제목을 입력하세요.")
+			title = ""
+
 	while not content:
-		content = input("내용: ").strip()
-		if content in ('q', 'Q'):
-			print(cancel_message)
-			time.sleep(1)  # 1초 대기
-			return
+		print("\n내용:")
+		print("(여러 줄 입력 가능)")
+		print("(입력을 마치려면 새 줄에 '<<END>>'만 입력하세요.)")
+		print("(첫 줄에서 q를 입력하면 메인 메뉴로 돌아갑니다.)")
+		print("-" * 50)
+		content_lines = []
+		while True:
+			try:
+				line = input()
+				if not content_lines and line.strip().lower() == 'q':
+					print(cancel_message)
+					time.sleep(1)
+					return
+				if line.strip().upper() == "<<END>>": # 사용자가 <<END>>를 치면 입력 종료
+					break
+				content_lines.append(line)
+			except EOFError: # 입력 스트림 종료(Ctrl+D/Ctrl+Z 등) 시 입력을 종료
+				break
+		content = "\n".join(content_lines).strip()
 		if not content:
 			print("\n❗내용은 비어 있을 수 없습니다. 내용을 입력하세요.")
+
 	show_category_menu = True
 	while not category:
-		if show_category_menu == True:	
+		if show_category_menu:	
 			print("\n카테고리 선택 (1-6 사이의 숫자 또는 카테고리명 입력):")
 			print_category_menu()
 		choice = input("선택: ").strip()
-		if choice == 'q':
+		if choice.lower() == 'q':
 			print(cancel_message)
 			time.sleep(1)  # 1초 대기
 			return
@@ -175,7 +195,8 @@ def show_details(prompts, file_path):
 		favorite = "⭐️" if prompt["favorite"] else ""
 		print(f"즐겨찾기: {favorite}")
 		print("-"*50)
-		print(f"내용: {prompt['content']}")
+		print("내용:")
+		print(prompt['content'])
 		print("-"*50)
 		prompt['views'] += 1
 		save_prompts(prompts, file_path)
@@ -321,17 +342,36 @@ def update_prompt(prompts, file_path):
 
 def edit_prompt(prompts, file_path, prompt):
 	new_title = new_content = ""
+
 	print(f"\n현재 제목: {prompt['title']}")
 	while not new_title:
 		new_title = input("새 제목: ").strip()
 		if not new_title:
 			print("\n❗제목은 비어 있을 수 없습니다. 제목을 입력하세요.")
+		if any(p["title"].lower() == new_title.lower() for p in prompts): # avoid the same title
+			print("\n❗이미 같은 제목의 프롬프트가 있습니다. 다른 제목을 입력하세요.")
+			new_title = ""
+
 	print("\n현재 내용:")
 	print(prompt['content'])
 	while not new_content:
-		new_content = input("새 내용: ").strip()
+		print("\n새 내용:")
+		print("(여러 줄 입력 가능)")
+		print("(입력을 마치려면 새 줄에 '<<END>>'만 입력하세요.)")
+		print("-" * 50)
+		content_lines = []
+		while True:
+			try:
+				line = input()
+				if line.strip().upper() == "<<END>>": # 사용자가 <<END>>를 치면 입력 종료
+					break
+				content_lines.append(line)
+			except EOFError: # 입력 스트림 종료(Ctrl+D/Ctrl+Z 등) 시 입력을 종료
+				break
+		new_content = "\n".join(content_lines).strip() # strip removes spaces (" "), tabs ("\t"), newlines ("\n"), etc.
 		if not new_content:
 			print("\n❗내용은 비어 있을 수 없습니다. 내용을 입력하세요.")
+
 	while True:
 		is_really_edit = input("정말 수정하시겠습니까? (Yes/No): ").strip().lower()
 		if is_really_edit in ('yes', 'y'):
