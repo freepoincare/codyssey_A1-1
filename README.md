@@ -196,21 +196,32 @@ git log
 
 ### (1) `git log --oneline --graph` 스크린샷 (todo):
 
-<img src="./images/git_log.jpg" width="700" />
+<img src="./images/git_log_oneline_graph.jpg" width="700" />
 
 <br>
 
 ### (2) `git init` 스크린샷:
 
-<img src="./images/git_init.jpg" width="600" />
+<img src="./images/git_init.jpg" width="500" />
 
 <br>
 
 ### (3) `git add, commit, push` 스크린샷:
 
-<img src="./images/git_add_commit_push.jpg" width="700" />
-
-<br>
+<p align="left">
+  <table>
+    <tr>
+      <td align="left" valign="top">
+        <figcaption>git add & commit:</figcaption>
+        <img src="./images/git_add_commit.jpg" width="400">
+      </td>
+      <td align="left" valign="top">
+        <figcaption>git commit & push:</figcaption>
+        <img src="./images/git_commit_push.jpg" width="400">
+      </td>
+    </tr>
+  </table>
+</p>
 
 ### (4) `git checkout` 스크린샷:
 
@@ -229,6 +240,8 @@ git log
 (Github 에서 바로 README 수정 후, 로컬에서 git pull함)
 
 <img src="./images/git_pull.jpg" width="500" />
+
+<br>
 
 </details>
 
@@ -252,6 +265,8 @@ git log
 ### (3) 로그 확인 스크린샷:
 
 <img src="./images/git_log_after_git_clone.jpg" width="600" />
+
+<br>
 
 </details>
 
@@ -379,7 +394,7 @@ $ git push -u origin main                       # -u: upstream(추적 브랜치)
 
 ## 10. 향후 개선 사항
 
-본 프로젝트의 확장성과 완성도를 높이기 위해 향후 아래와 같은 핵심 기능들을 추가하여 프로그램을 고도화 할 수 있다.
+본 프로젝트의 확장성과 완성도를 높이기 위해 향후 아래와 같은 핵심 기능들을 추가하여 프로그램 고도화를 고려해 볼 수 있다.
 
 - **다중 사용자 지원 (Multi-user Support):** 개별 사용자 계정 시스템을 도입하여 사용자별 독립적인 프롬프트 관리 환경을 제공.
 - **다중 키워드 검색 (Multi-keyword Search):** 복수 키워드 및 상세 필터링 기능을 추가하여 검색 정확도를 대폭 향상.
