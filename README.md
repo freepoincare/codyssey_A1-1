@@ -1,4 +1,4 @@
-# 나만의 프롬프트 관리 프로그램 (Prompt Manager)
+# 프롬프트 관리 프로그램 (Prompt Manager)
 
 ## 1. 프로젝트 소개
 
