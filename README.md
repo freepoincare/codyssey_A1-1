@@ -1,14 +1,14 @@
-# 💎 나만의 프롬프트 관리 프로그램 (Prompt Manager)
+# 나만의 프롬프트 관리 프로그램 (Prompt Manager)
 
 ## 1. 프로젝트 소개
 
-Python으로 구현한 GenAI 프롬프트들을 체계적으로 관리하는 **콘솔 기반 프롬프트 관리 프로그램**이다.
+Python으로 구현한 생성형 AI 프롬프트들을 체계적으로 관리하는 **콘솔 기반 프롬프트 관리 프로그램**이다.
 
-생성형 AI를 사용하면서 자주 사용하는 프롬프트를 체계적으로 관리하기 위해 개발되었고 프롬프트를 추가, 조회, 검색, 수정, 삭제, 즐겨찾기 관리할 수 있으며, JSON 파일을 이용해 데이터를 저장하고 Markdown 파일로 내보내는 기능도 제공한다.
+프롬프트를 추가, 조회, 검색, 수정, 삭제, 즐겨찾기 관리할 수 있으며, JSON 파일을 이용해 데이터를 저장하고 Markdown 파일로 내보내는 기능도 제공한다.
 
 * **개발 기간:** 2026.7.1(Wed) ~ 2026.7.7(Tue) (40시간)
-* **개발 언어:** Python 3.10 이상
-* **버전 관리:** Git / GitHub (로컬 브랜치 교차 및 병합 이력 포함)
+* **개발 언어:** Python 3.12.10
+* **버전 관리:** Git / GitHub
 
 ---
 
@@ -75,13 +75,13 @@ Python으로 구현한 GenAI 프롬프트들을 체계적으로 관리하는 **�
 ## 4. 개발 환경 및 실행 방법
 
 ### ⚙️ 개발 환경
-* **OS:** Windows (Powershell 환경)
+* **OS:** Windows (Powershell, Git Bash 환경)
 * **Language:** Python 3.12.10
 * **Editor:** VSCode (Python Extension, Korean Language Pack 설치)
 
 ### 🛠️ 실행 방법
 
-* 실행 환경: Python 3.10 이상
+* 실행 환경: Python 3.12.10
 
 ```bash
 git clone git@github.com:freepoincare/codyssey_A1-1.git         # 저장소 복제
@@ -161,7 +161,6 @@ git config --global --list                      # Git 설정 확인
 
 <details>
 <summary>[스크린샷]</summary>
-<br>
 
 ### (1) VSCode와 Github 연동, Python 확장, Python & Git 버전 확인 스크린샷:
 
@@ -195,7 +194,6 @@ git clone
 
 <details>
 <summary>[스크린샷]</summary>
-<br>
 
 ### (1) `git log --oneline --graph` 스크린샷 (todo):
 
