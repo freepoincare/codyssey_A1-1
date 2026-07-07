@@ -102,7 +102,7 @@ python main.py                                                  # 프로그램 �
 ├── utils.py            # 공통 함수
 ├── default_prompts.py  # 최초 실행 시 활용되는 기본 프롬프트 데이터
 ├── prompts.json        # 영속적으로 저장되는 데이터 베이스 파일 (자동 생성)
-├── docs/               # Markdown 파일로 내보내기 폴더
+├── docs/               # Markdown 파일로 내보내기 폴더 (자동 생성)
 ├── .gitignore          # 불필요한 환경 설정 및 캐시 파일 추적 제외
 └── README.md           # 프로젝트 가이드 문서
 ```

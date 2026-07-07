@@ -78,7 +78,8 @@ def show_list(prompts):
 
 def show_by_category(prompts):
 	if not prompts: # not needed, but just to ensure
-		print("\n저장된 프롬프트가 없습니다.")
+		print("\n저장된 프롬프트가 없습니다. 메인 메뉴로 돌아갑니다...")
+		time.sleep(1)
 		return
 	choice = ""
 	categories = {

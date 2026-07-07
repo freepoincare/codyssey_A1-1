@@ -1,23 +1,29 @@
-/archive
-
 # --- Python Bytecode & Cache ---
+# Python 캐시 및 임시 파일
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
 # --- Environment & Tools ---
-# If using a virtual environment
+# 가상 환경 (Virtual Environment). 로컬에서 venv나 conda를 쓰면 제외해야
 venv/
 .venv/
 env/
 
 # IDE specific files
+# VSCode 설정 및 개인 작업 영역 파일 제외
 .vscode/
 .idea/
 
 # --- System Files ---
+# OS (운영체제) 임시 파일
 .DS_Store
 Thumbs.db
 
+# --- Project data ---
+# prompts.json
+
 # --- temporarily ignored ---
+/archive
 /docs
