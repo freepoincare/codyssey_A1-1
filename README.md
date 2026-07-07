@@ -160,7 +160,7 @@ git config --global --list                      # Git 설정 확인
 ```
 
 <details>
-<summary>[스크린샷]</summary>
+<summary>[설정 확인 스크린샷]</summary>
 
 ### (1) VSCode와 Github 연동, Python 확장, Python & Git 버전 확인 스크린샷:
 
@@ -178,8 +178,6 @@ git config --global --list                      # Git 설정 확인
 
 ## 8. Git 사용 내역
 
-본 프로젝트에서는 Git을 이용하여 기능 단위로 개발을 진행하였다. 또한, 기능별 브랜치 생성, 브랜치 병합(Merge), 의미 있는 Commit 작성을 통해 버전 관리를 수행하였다.
-
 사용한 주요 Git 명령어:
 ```bash
 git init
@@ -190,10 +188,11 @@ git pull
 git checkout
 git merge
 git clone
+git log
 ```
 
 <details>
-<summary>[스크린샷]</summary>
+<summary>[스크린샷 1: git]</summary>
 
 ### (1) `git log --oneline --graph` 스크린샷 (todo):
 
@@ -201,16 +200,80 @@ git clone
 
 <br>
 
-### (2) `git checkout` 스크린샷:
+### (2) `git init` 스크린샷:
+
+<img src="./images/git_init.jpg" width="600" />
+
+<br>
+
+### (3) `git add, commit, push` 스크린샷:
+
+<img src="./images/git_add_commit_push.jpg" width="700" />
+
+<br>
+
+### (4) `git checkout` 스크린샷:
 
 <img src="./images/git_checkout_2.jpg" />
 
 <br>
 
-### (3) `git merge` 스크린샷:
+### (5) `git merge` 스크린샷:
 
 <img src="./images/git_merge_2.jpg" />
 
+<br>
+
+### (6) `git pull` 스크린샷:
+
+(Github 에서 바로 README 수정 후, 로컬에서 git pull함)
+
+<img src="./images/git_pull.jpg" width="500" />
+
+</details>
+
+<details>
+<summary>[스크린샷 2: git clone]</summary>
+
+### (1) `git clone` 스크린샷:
+
+(공개 저장소를 내려받음)
+
+<img src="./images/git_clone.jpg" width="500" />
+
+<br>
+
+### (2) 폴더 구조 확인 스크린샷:
+
+<img src="./images/ls_-R_after_git_clone.jpg" />
+
+<br>
+
+### (3) 로그 확인 스크린샷:
+
+<img src="./images/git_log_after_git_clone.jpg" width="600" />
+
+</details>
+
+<details>
+<summary>[참고: git init]</summary>
+<br>
+
+Github에서 저장소를 생성 후, 로컬에서 처음 해야 할 일:
+
+```bash
+$ git init
+# 파일 작성
+$ git add .                                     
+$ git status
+$ git commit -m "first commit"
+# git commit --amend -m "modified message"      # 커밋 메시지 수정하려면
+$ git branch -M main
+$ git remote add origin git@github.com:freepoincare/codyssey_A1-1.git
+$ git push -u origin main                       # -u: upstream(추적 브랜치) => 이후 git push만
+```
+
+<br>
 </details>
 
 ---
@@ -219,7 +282,7 @@ git clone
 
 ### 🏠 프로그램 메인 메뉴
 
-<img src="./images/main_menu.jpg" width="400" />
+<img src="./images/main_menu.jpg" width="500" />
 
 <details>
 <summary>[프로그램 기능 스크린샷]</summary>
@@ -265,7 +328,7 @@ git clone
       </td>
       <td align="left" valign="top">
         <figcaption>즐겨찾기 해제:</figcaption>
-        <img src="./images/manage_favorites_a.jpg" width="300">
+        <img src="./images/manage_favorites_r.jpg" width="300">
       </td>
     </tr>
   </table>
