@@ -199,19 +199,19 @@ git clone
 
 ### (1) `git log --oneline --graph` 스크린샷 (todo):
 
-<img src="images/git_log.jpg" width="700" />
+<img src="./images/git_log.jpg" width="700" />
 
 <br>
 
 ### (2) `git checkout` 스크린샷:
 
-<img src="images/git_checkout_2.jpg" />
+<img src="./images/git_checkout_2.jpg" />
 
 <br>
 
 ### (3) `git merge` 스크린샷:
 
-<img src="images/git_merge_2.jpg" />
+<img src="./images/git_merge_2.jpg" />
 
 </details>
 
@@ -221,7 +221,7 @@ git clone
 
 ### 🏠 프로그램 메인 메뉴
 
-<img src="images/main_menu.jpg" width="400" />
+<img src="./images/main_menu.jpg" width="400" />
 
 <details>
 <summary>[프로그램 기능 스크린샷]</summary>
