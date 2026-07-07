@@ -101,7 +101,7 @@ python main.py                                                  # 프로그램 �
 ├── prompt_manager.py   # 주요 기능 구현
 ├── utils.py            # 공통 함수
 ├── default_prompts.py  # 최초 실행 시 활용되는 기본 프롬프트 데이터
-├── prompts.json        # 영속적으로 저장되는 데이터 베이스 파일 (자동 생성)
+├── prompts.json        # 영속적으로 저장되는 데이터 베이스 파일 (없으면 자동 생성)
 ├── docs/               # Markdown 파일로 내보내기 폴더 (자동 생성)
 ├── images/             # README 문서에 첨부된 이미지 모음
 ├── .gitignore          # 불필요한 환경 설정 및 캐시 파일 추적 제외
@@ -152,7 +152,7 @@ python --version
 git --version
 ```
 
-Git 설정 확인 명령어:
+Git 설정 및 확인 명령어:
 ```bash
 git config --global user.name "my_name"	        # user 이름 설정
 git config --global user.email "my_email"	    # user 이메일 설정
