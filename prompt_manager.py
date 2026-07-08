@@ -76,7 +76,7 @@ def add_prompt(prompts, file_path):
 			if 0 <= index < len(all_categories):
 				category = all_categories[index]
 			else:
-				print("\n❗올바른 번호를 입력하세요.")
+				print("\n❗올바른 번호 또는 카테고리명을 입력하세요.")
 				continue
 		elif choice:	# Any non-empty text becomes a new category
 			category = choice
