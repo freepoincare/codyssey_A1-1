@@ -140,7 +140,7 @@ XYZ 2025 Q4 실적 분석 보고서
 [출력 예시]:
 {
     "Title": "OpenAI, 신규 AI 모델 공개",
-    "Summary": "- OpenAI가 신규 AI 모델을 공개함\n- 기존 모델 대비 성능이 향상됨\n- AI 시장 경쟁이 더욱 치열해질 전망",
+    "Summary": "- OpenAI가 신규 AI 모델을 공개함\\n- 기존 모델 대비 성능이 향상됨\\n- AI 시장 경쟁이 더욱 치열해질 전망",
     "URL": "https://example.com/news/123",
     "Date": "2026-06-25 00:00:00",
     "Emotion": "긍정",
