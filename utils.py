@@ -5,14 +5,10 @@ def print_prompt_list(prompts):
         else:
             print(f"{i}. [{p['category']}] {p['title']}")
 
-def print_category_menu():
+def print_category_menu(all_categories):
     print("-" * 32)
-    print("1) 텍스트 생성")
-    print("2) 이미지 생성")
-    print("3) 영상 생성")
-    print("4) 페르소나")
-    print("5) 자동화")
-    print("6) 기타")
+    for i, category in enumerate(all_categories, 1):
+        print(f"{i}) {category}")
     print("-" * 32)
 
 def no_prompt_msg():

@@ -19,14 +19,10 @@ def add_prompt(prompts, file_path):
 	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	title = content = category = "" # empty
 	cancel_message = "\n메인 메뉴로 돌아갑니다..."
-	categories = {
-        "1": "텍스트 생성",
-        "2": "이미지 생성",
-        "3": "영상 생성",
-        "4": "페르소나",
-        "5": "자동화",
-        "6": "기타",
-    }
+	fixed_categories = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화"]
+	existing_categories = sorted({p["category"] for p in prompts if p["category"] not in fixed_categories and p["category"] != "기타"}) # Sets {} remove duplicates, unordered
+	all_categories = fixed_categories + existing_categories + ["기타"]
+
 	while not title: # if title is empty, ask again
 		title = input("제목: ").strip()
 		if title.lower() == 'q':
@@ -66,20 +62,26 @@ def add_prompt(prompts, file_path):
 	show_category_menu = True
 	while not category:
 		if show_category_menu:	
-			print("\n카테고리 선택 (1-6 사이의 숫자 또는 카테고리명 입력):")
-			print_category_menu()
-		choice = input("선택: ").strip()
+			print(f"\n카테고리 선택 (1-{len(all_categories)} 사이의 숫자 선택 또는 새 카테고리명 입력):")
+			print_category_menu(all_categories)
+		choice = " ".join(input("선택: ").split()) 	# 예) "  영상    생성  " -> "영상 생성"
+		#choice = input("선택: ").strip()			# 예) "  영상    생성  " -> "영상    생성"
+		show_category_menu = False
 		if choice.lower() == 'q':
 			print(cancel_message)
 			time.sleep(1)  # 1초 대기
 			return
-		elif choice in categories:
-			category = categories[choice]
-		elif choice in categories.values():
+		elif choice.isdigit():
+			index = int(choice) - 1
+			if 0 <= index < len(all_categories):
+				category = all_categories[index]
+			else:
+				print("\n❗올바른 번호를 입력하세요.")
+				continue
+		elif choice:	# Any non-empty text becomes a new category
 			category = choice
 		else:
-			print("\n❗올바른 카테고리를 입력하세요.")
-			show_category_menu = False
+			print("\n❗카테고리는 비어 있을 수 없습니다. 카테고리를 입력하세요.")
 	new_prompt = {"title": title, "content": content, "category": category, "favorite": False, "views": 0}
 	prompts.append(new_prompt)
 	save_prompts(prompts, file_path)
@@ -102,37 +104,38 @@ def show_by_category(prompts):
 		time.sleep(1)
 		return
 	choice = ""
-	categories = {
-		"1": "텍스트 생성",
-        "2": "이미지 생성",
-        "3": "영상 생성",
-		"4": "페르소나",
-        "5": "자동화",
-        "6": "기타",
-    }
+	fixed_categories = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화"]
+	existing_categories = sorted({p["category"] for p in prompts if p["category"] not in fixed_categories and p["category"] != "기타"}) # Sets {} remove duplicates, unordered
+	all_categories = fixed_categories + existing_categories + ["기타"]
+
 	show_category_menu = True
-	while choice != 'q':
-		if show_category_menu == True:
+	while True:
+		if show_category_menu:
 			print("\n==== 🏷️  카테고리별 조회 🏷️  ====")
 			print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
-			print("1-6 사이의 숫자를 입력해 주세요.")
-			print_category_menu()
+			print(f"1-{len(all_categories)} 사이의 숫자를 입력해 주세요.")
+			print_category_menu(all_categories)
 		choice = input("선택: ").strip()
-		show_category_menu = True
 		if choice == 'q':
 			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
 			return
-		elif choice in categories:
-			choice = categories[choice]
+		elif choice.isdigit():
+			index = int(choice) - 1
+			if 0 <= index < len(all_categories):
+				category = all_categories[index]
+			else:
+				print(f"\n❗올바른 번호를 입력하세요. (1-{len(all_categories)} 사이 숫자)")
+				show_category_menu = False
+				continue	
 		else:
-			print("\n❗올바른 카테고리를 입력하세요. (1-6 사이 숫자)")
+			print(f"\n❗올바른 번호를 입력하세요. (1-{len(all_categories)} 사이 숫자)")
 			show_category_menu = False
 			continue
-		print(f"\n[{choice}] 카테고리 프롬프트:")
+		print(f"\n[{category}] 카테고리 프롬프트:")
 		count = 0
 		for p in prompts:
-			if p["category"] == choice:
+			if p["category"] == category:
 				count += 1
 				favorite = "⭐" if p['favorite'] else ""
 				print(f"{count}. {p['title']} {favorite}")
@@ -141,6 +144,7 @@ def show_by_category(prompts):
 		else:
 			print(f"\n총 {count}개의 프롬프트")
 		input("\nEnter 키를 누르면 카테고리 메뉴로 돌아갑니다...")
+		show_category_menu = True
 
 def search_prompt(prompts):
 	print("\n=== 💻 프롬프트 검색 💻 ===")
