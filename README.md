@@ -195,9 +195,9 @@ git log
 <details>
 <summary>[스크린샷 1: git]</summary>
 
-### (1) `git log --oneline --graph` 스크린샷 (todo):
+### (1) `git log --oneline --graph` 스크린샷:
 
-<img src="./images/git_log_oneline_graph.jpg" width="700" />
+<img src="./images/git_log_oneline_graph_2.jpg" width="700" />
 
 <br>
 
