@@ -217,7 +217,7 @@ def manage_favorites(prompts, file_path):
 	print("*"*27)
 	print("(메인 메뉴로 돌아가려면 'q'를 입력하고 Enter 키를 누르세요)\n")
 	while True:
-		action = input("작업 선택 (a: ☆ 추가, r: ☆ 해제, q: 메인 메뉴): ").lower()
+		action = input("작업 선택 (a: ☆ 추가, r: ☆ 해제, q: 메인 메뉴): ").strip().lower()
 		if action == 'q':
 			print("\n메인 메뉴로 돌아갑니다...")
 			time.sleep(1)  # 1초 대기
